@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>😂 Überraschung!</title>
+<style>
+body {
+  background: #100719;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 70px 15px;
+}
+button {
+  background: #ffcf33;
+  border: none;
+  border-radius: 15px;
+  padding: 20px;
+  font-size: 22px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h1>👻 Überraschung!</h1>
+<p>Tippe auf den Button 😂</p>
+<button onclick="playPrank()">ÖFFNEN 🔊</button>
+<script>
+function playPrank() {
+  const audio = new AudioContext();
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.type = "sawtooth";
+  osc.frequency.value = 140;
+  gain.gain.value = 0.15;
+  osc.connect(gain);
+  gain.connect(audio.destination);
+  osc.start();
+  osc.stop(audio.currentTime + 1.5);
+  document.querySelector("h1").innerText = "HAHA REINGELEGT 😂😭";
+}
+</script>
+</body>
+</html>
